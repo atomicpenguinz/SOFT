@@ -2,7 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{geometry}
 
 \geometry{
@@ -36,87 +36,75 @@
     \end{center}
 \end{titlepage}
 
-\section{Descrição do Software}
-\subsection{Escopo do Projeto}
-Este trabalho é referente ao desenvolvimento de um sistema de gerenciamento
-interno para zoológicos, com o objetivo de organizar as informações
-relacionadas aos animais, espécies e recintos sob controle da instituição.
+\section{Descrição do Problema}
+\subsection{Contexto}
+Em zoológicos de pequen e médigo porte, a gestão de informações sobre animais
+e recintos é frequentemente realizada de forma manual em planilhas e registros
+de papel, e suas informações são espalhadas entre diferentes setores sem qualquer
+integração. Tratadores, médicos e outros funcionarios precisam consultar e atualizar
+esses dados diariamente, mas cada um possui uma fonte distinta de informações, o que
+pode levar a inconsistências e perda de dados.
 
-O software será destinado aos funcionários e administradores do zoológico,
-não fazendo parte do escopo do projeto o controle financeiro e a venda de
-ingressos.
+\subsection{Problema}
+A ausência de um sistema integrado dificulta saber quais animais estão em cada recinto
+e quantas vagas ainda estão disponíveis. Isso contribui em probelmas de superlotação
+ou de atribuição de animais a recintos inadequados, o que pode comprometer o bem-estar
+dos animais e a segurança dos funcionários. Além disso, a falta de um histórico de 
+alterações impede o rastreamento de mudanças nos dados, tornando difícil identificar 
+erros ou inconsistências. Por fim, informações sobre certas espécies podem ser 
+perdidas ou não estarem disponíveis para biólogos e pesquisadores,
+o que limita a capacidade de estudo e conservação dessas espécies.
 
-\subsection{Listagem dos Stakeholders}
-Os principais stakeholders são:
+\subsection{Objetivo do Software}
+O sistema tem o objetivo de centralizar e organizar o cadastro de animais, espécies
+e recientos de um zoológico, controlar a alocação dos animais nos recintos respeitando
+capacidade e compatibilidade, e registrar o histórico de alterações nos dados.
 
+\subsection{Escopo do Software}
+\textbf{Dentro do escopo:}
+\begin{itemize}
+    \item Cadastro, consulta, atualização e remoção de animais, espécies e recintos;
+    \item Associação de animais a recintos, respeitando capacidade e compatibilidade;
+    \item Consulta de informações sobre a ocupação dos recintos;
+    \item Pesquisa de animais, espécies e recintos por indentificador ou nome;
+    \item Controle de acesso por perfil de usuário;
+    \item Registro do histórico de alterações dos dados de animais e recintos.
+\end{itemize}
+\textbf{Fora do escopo:}
+\begin{itemize}
+    \item Controle financeiro;
+    \item Venda de ingressos;
+    \item Porntuário veterinário detalhado (consultas, vacina e tratamentos);
+    \item Escala de funcionários e folha de pagamento;
+    \item Integração com sistemas externos.
+\end{itemize}
+O software é destinado ao uso interno por funcionários e administradores do zoológico.
+
+\subsection{Stakeholders}
 \begin{itemize}
 
-\item Administração do zoológico: interessa na organização das informações
-da instituição.
-
-\item Tratadores de animais: responsáveis pelo acompnhamento dos animais
-e atualização de seus registros.
-
-\item Funcionários responsáveis pelos recintos: interessados no controle da
-ocupação e nas informações sobre os recintos.
-
-\item Biólogos/Pesquisadores: interessados em informações sobre espécies,
-características e conservação.
-
-\item Médicos veterinários: interessados no acesso às informações dos animais
-para acompanhamento.
+\item Administração do zoológico: São responsáveis pela gestão geral do zoológico. Tem interesse na visão consolidade da ocupação dos recintos e controle de quem altera os dados.
+\item Tratadores de animais: São responsáveis pelo acompanhamento diário dos animais. Buscam um cadastro e atualização rápida dos registros.
+\item Biólogos/Pesquisadores: Estudam as espécies mantidas pela instituição. Necessitam de acesso às informações dos animais e espécies para pesquisa e conservação. Querem informações sobre os animais, características e seus status.
+\item Cuidadores dos recintos: Cuidam da manutenção dos recintos. Precisam de um controle da ocupação atual do recinto e os tipos de animais que se encontram neles.
+\item Médicos veterinários: Responsáveis por acompanhar a saúde dos animais. Precisam de acesso às informações sobre os animais.
 \end{itemize}
 
-\subsection{Requisitos}
+\section{Requisitos}
 
-\subsubsection{Requisitos funcionais}
+\subsubsection{Introdução}
+Os requisitos do sistema foram separados em funcionais(RF), não funcionais (RNF) e histórias de usuário (HU). Cada requisito possui um identificador único para possibilitar o seu rastreio até as classes do diagrama e testes unitários. As prioridades seguem a escala Alta, Média e Baixa.
 
+O sistema leva em consideração três perfis de usuário: Administrador (Acesso completo, incluindo remoção de dados), Tratador (Consulta, cadastro e atualiação) e Consultor (Somento consulta, perfil previsto para biólogos, pesquisadores e veterinários).
+
+\subsection{Requisitos Funcionais}
 \begin{itemize}
 
-\item Gerenciamento de animais:
-    o sistema deve permitir o cadastro, consulta, atualização e remoção
-    dos animais.
-
-\item Gerenciamento de espécies:
-    o sistema deve permitir o cadastro, consulta, atualização e remoção
-    de espécies.
-
-\item Gerenciamento de recintos:
-    o sistema deve permitir o cadastro, consulta, atualização e remoção
-    dos recintos.
-
-\item Associação de animais a recintos:
-    o sistema deve permitir associar um animal a um recinto.
-
-\item Consultar a ocupação:
-    o sistema deve permitir consultar os animais alocados em um
-    determinado recinto.
-    
-\item Controle de associação de animais:
-    o sistema deve impedir a associação de animais a recintos
-    cuja capacidade máxima tenha sido atingida, bem como associar
-    animais a recintos inadequados.
-
-\item Consulta de informações:
-    o sistema deve permitir a pesquisa de animais, espécies e recintos
-    por seus identificadores ou nomes.
-
+\item \textbf{RF01 - Gerenciamento de animais:}:
+    O sistema deve permitir o cadastro, consulta, atualização e remoção
+    de animais, informando nome, espécie, sexo, data de nascimento e
+    estado de saúdo. Possui prioridade Alta.
+   
 \end{itemize}
 
-\subsubsection{Requisitos não funcionais}
-\begin{itemize}
-\item Controle de acesso:
-    somente usuários autorizados devem acessar as funcionalidades de
-    gerenciamento.
-
-\item Usabilidade:
-    o sistema deve possuir uma interface intuitiva, que facilite a
-    utilização pelos funcionários.
-
-\item Histórico de alterações:
-    o sistema deve manter o registro das alterações realizadas
-    nos dados dos animais e recintos, incluindo data, hora, o usuário
-    responsável e os valores anteriores e posteriores.
-\end{itemize}
 \end{document}
-

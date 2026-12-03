@@ -5,6 +5,7 @@
 \usepackage[brazilian]{babel}
 \usepackage{geometry}
 \usepackage{amsmath}
+\usepackage{graphicx}
 
 \geometry{
     left=3cm,
@@ -154,7 +155,6 @@ Os requisitos do sistema são separados em funcionais e não funcionais e cada u
     O sistema deve manter o registro das alterações realizadas
     nos dados dos animais e recintos, incluindo data, hora, o usuário
     responsável e os valores anteriores e posteriores.
-\end{itemize}
 
 \item \textbf{RNF04 – Persistência}: 
     Os dados de animais, espécies, recintos, usuários e do 
@@ -317,8 +317,8 @@ demandando $15,77$ pessoas-mês de esforço.
 A seguir o diagrama de classes utilizado no projeto:
 
 \begin{figure}[ht]
-	\centering
-	\includegraphics[width=0.8\textwidth]{UMLtrabalho.png}
+    \centering
+    \includegraphics[width=0.8\textwidth]{UMLtrabalho.png}
 \end{figure}
 
 O diagrama de classes apresenta as classes Animal, Espécie e Recinto que representam as classes principais do sistemas, que permitem o cadastro e gerenciamento dos animais, suas espécies e os espaços onde são alocados.
@@ -333,5 +333,6 @@ O projeto também utiliza três padrões de projeto:
 	\item \textbf{Strategy}: Permite separar as regras de validação da alocação dos animais entre capacidade de compatibilidade
 	\item \textbf{Observer}: Permite registrar automaticamente as alterações realizadas no sistema.
 
+\end{itemize}
 
 \end{document}

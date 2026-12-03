@@ -4,8 +4,6 @@
 \usepackage[T1]{fontenc}
 \usepackage[brazilian]{babel}
 \usepackage{geometry}
-\usepackage{amsmath}
-\usepackage{graphicx}
 
 \geometry{
     left=3cm,
@@ -136,203 +134,22 @@ Os requisitos do sistema são separados em funcionais e não funcionais e cada u
     O sistema deve permitir a pesquisa de animais, espécies e recintos
     por seus identificadores ou nomes.
 
-\item \textbf{RF08 - Gerenciamento de Usuários}:
-    O sistema permitir o cadastro, consulta, atualização e remoção
-    de usuários autorizados ao seu uso pelo administrador do sistema.
 \end{itemize}
 
 \subsubsection{Requisitos Não Funcionais}
 \begin{itemize}
-\item \textbf{RNF01 - Controle de Acesso}:
+\item \textbf{RFN01 - Controle de Acesso}:
     Somente usuários autorizados devem acessar as funcionalidades de
     gerenciamento.
 
-\item \textbf{RNF02 - Usabilidade}:
+\item \textbf{RFN02 - Usabilidade}:
     O sistema deve possuir uma interface intuitiva, que facilite a
     utilização pelos funcionários.
 
-\item \textbf{RNF03 - Histórico de alterações}:
+\item \textbf{RFN03 - Histórico de alterações}:
     O sistema deve manter o registro das alterações realizadas
     nos dados dos animais e recintos, incluindo data, hora, o usuário
     responsável e os valores anteriores e posteriores.
-
-\item \textbf{RNF04 – Persistência}: 
-    Os dados de animais, espécies, recintos, usuários e do 
-    histórico de alterações devem ser mantidos entre execuções do 
-    sistema.
-\end{itemize}
-
-\section{Estimativa de Duração do Projeto Completo}
-
-\subsection{Estimativa do Tamanho em LOC}
-A estimativa do tamanho do sistema foi feita a partir da Análise de Pontos de Função.
-
-A tabela \ref{tab:requisitos_apf} faz uma associação dos requisitos funcionais
-da seção anterior para os tipos de função APF.
-
-\begin{table}[ht]
-    \centering
-    \caption{Relacionamento entre requisitos e funções da APF}
-    \label{tab:requisitos_apf}
-    \small
-    \begin{tabular}{clc}
-        \hline
-        \textbf{Requisito} & \textbf{Função identificada} &
-        \textbf{Tipo} \\
-        \hline
-        RF01 & Cadastrar animal & EE \\
-        RF01 & Consultar animal & CE \\
-        RF01 & Atualizar animal & EE \\
-        RF01 & Remover animal & EE \\
-        \hline
-        RF02 & Cadastrar espécie & EE \\
-        RF02 & Consultar espécie & CE \\
-        RF02 & Atualizar espécie & EE \\
-        RF02 & Remover espécie & EE \\
-        \hline
-        RF03 & Cadastrar recinto & EE \\
-        RF03 & Consultar recinto & CE \\
-        RF03 & Atualizar recinto & EE \\
-        RF03 & Remover recinto & EE \\
-        \hline
-        RF04 & Associar animal a recinto & EE \\
-        \hline
-        RF05 & Consultar ocupação do recinto & CE \\
-        \hline
-        RF06 & Verificar capacidade e adequação
-        do recinto & Parte da EE de RF04 \\
-        \hline
-        RF07 & Pesquisar animais, espécies e recintos
-        & CE \\
-        \hline
-        RF08 & Cadastrar Usuários & EE\\
-        RF08 & Consultar Usuários & CE\\
-        RF08 & Atualizar Usuários & EE \\
-        RF08 & Remover Usuários & EE \\
-        \hline
-    \end{tabular}
-\end{table}
-
-A Tabela \ref{tab:estimativa_apf} apresenta a quantidade estimada
-de funções identificadas nos requisitos do sistema, considerando
-complexidade média para todos os tipos de função.
-
-Além das funções identificadas pelos requisitos,
-foram considerados quatro Arquivos
-Lógicos Internos (ALI), correspondentes aos dados de animais, espécies,
-recintos e usuários, mantidos pelo sistema.
-
-\begin{table}[ht]
-    \centering
-    \caption{Estimativa inicial de Pontos de Função}
-    \label{tab:estimativa_apf}
-    \begin{tabular}{lccc}
-        \hline
-        \textbf{Tipo} & \textbf{Quantidade} & \textbf{Peso médio} & \textbf{Total} \\
-        \hline
-        Entrada Externa (EE)               & 13 & 4  & 52 \\
-        Consulta Externa (CE)              & 6  & 4  & 24 \\
-        Saída Externa (SE)                 & 0  & 5  & 0 \\
-        Arquivo Lógico Interno (ALI)       & 4  & 10 & 40 \\
-        Arquivo de Interface Externa (AIE) & 0  & 7  & 0 \\
-        \hline
-        \textbf{Total} & & & \textbf{116 PF} \\
-        \hline
-    \end{tabular}
-\end{table}
-
-Agora, precisamos ajustar os pontos de função, respondendo 14 questões com notas
-de 0 a 5:
-\begin{table}[ht]
-    \centering
-    \caption{Avaliação das questões de ajuste da APF}
-    \label{tab:ajuste_apf}
-    \small
-    \begin{tabular}{clc}
-        \hline
-        \textbf{Questão} & \textbf{Avaliação} & \textbf{Nota} \\
-        \hline
-        1  & Necessidade de backup & 3 \\
-        2  & Comunicação especializada & 0 \\
-        3  & Processamento distribuído & 0 \\
-        4  & Alto desempenho & 2 \\
-        5  & Usuários em paralelo & 2 \\
-        6  & Entrada de dados on-line & 4 \\
-        7  & Múltiplas telas de entrada & 2 \\
-        8  & Atualização on-line & 4 \\
-        9  & Complexidade de entradas e saídas & 2 \\
-        10 & Complexidade do processamento interno & 2 \\
-        11 & Reutilização de código & 2 \\
-        12 & Migração e instalação & 1 \\
-        13 & Instalação em diversas organizações & 3 \\
-        14 & Facilidade de mudanças e operação & 3 \\
-        \hline
-        \textbf{Total} & & \textbf{30} \\
-        \hline
-    \end{tabular}
-\end{table}
-
-Assim, os pontos de função ajustados são calculados com:
-\[
-\text{PF} = \text{PFNA} \times (0,65 + 0,01 \times \sum \text{Respostas})
-\]
-
-o que fica:
-
-\[
-\text{PF} = 116 \times (0,65 + 0,01 \times 30) = 110.2 \approx 110
-\]
-
-% https://drdineshsharma.com/ppts/Module%20II.pdf#page=26
-Agora precisamos converter nossos PF em LOC. Como o projeto será escrito
-na linguagem de programação Python, temos que 1 PF equivale a 40 LOC, segundo
-o modelo usado.
-
-Assim, $110 \text{PF} = 4400 LOC = 4.4 KLOC$.
-
-\subsection{Estimativa de Tempo}
-Usando o modelo COCOMO, temos, para projetos de complexidade média:
-
-\[
-\begin{aligned}
-\text{Esforço} = 3,0 * KLOC^{1,12}\\
-\text{Duração} = 2,5 * \text{Esforço}^{0,35}
-\end{aligned}
-\]
-
-Aplicando o valor de KLOC encontrado na seção anterior:
-
-\[
-\begin{aligned}
-\text{Esforço} = 3,0 * 4,4^{1,12} \simeq 15,7684 \approx 15,77\\
-\text{Duração} = 2,5 * 15,77^{0.35} \simeq 6,5641 \approx 6,56
-\end{aligned}
-\]
-
-Assim, o projeto inteiro levaria aproximadamente
-$6,56$ meses (ou 6 meses e 17 dias) para ser concluido,
-demandando $15,77$ pessoas-mês de esforço.
-
-\section{Diagrama de Classes UML}
-A seguir o diagrama de classes utilizado no projeto:
-
-\begin{figure}[ht]
-    \centering
-    \includegraphics[width=0.8\textwidth]{UMLtrabalho.png}
-\end{figure}
-
-O diagrama de classes apresenta as classes Animal, Espécie e Recinto que representam as classes principais do sistemas, que permitem o cadastro e gerenciamento dos animais, suas espécies e os espaços onde são alocados.
-
-A classe SistemaZoo centraliza as operações do sistema, integrando-se com classes que controlam a alocação dos animais, validam a capacidade e compatibilidade dos recintos (RegraAlocacao), armazenam os dados (Repositorio) e registram o histórico de alterações (Observador).
-
-Enquanto isso, classes como Usuário, Administrador e AuthService possuem a função de gerenciar e controlar o acesso de usuários no sistema. 
-
-O projeto também utiliza três padrões de projeto:
-\begin{itemize}
-	\item \textbf{Repository}: Organiza o acesso e armazenamento dos dados.
-	\item \textbf{Strategy}: Permite separar as regras de validação da alocação dos animais entre capacidade de compatibilidade
-	\item \textbf{Observer}: Permite registrar automaticamente as alterações realizadas no sistema.
-
 \end{itemize}
 
 \end{document}

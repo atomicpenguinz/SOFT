@@ -307,4 +307,25 @@ Assim, o projeto inteiro levaria aproximadamente
 $6,56$ meses (ou 6 meses e 17 dias) para ser concluido,
 demandando $15,77$ pessoas-mês de esforço.
 
+\section{Diagrama de Classes UML}
+A seguir o diagrama de classes utilizado no projeto:
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.8\textwidth]{UMLtrabalho.png}
+\end{figure}
+
+O diagrama de classes apresenta as classes Animal, Espécie e Recinto que representam as classes principais do sistemas, que permitem o cadastro e gerenciamento dos animais, suas espécies e os espaços onde são alocados.
+
+A classe SistemaZoo centraliza as operações do sistema, integrando-se com classes que controlam a alocação dos animais, validam a capacidade e compatibilidade dos recintos (RegraAlocacao), armazenam os dados (Repositorio) e registram o histórico de alterações (Observador).
+
+Enquanto isso, classes como Usuário, Administrador e AuthService possuem a função de gerenciar e controlar o acesso de usuários no sistema. 
+
+O projeto também utiliza três padrões de projeto:
+\begin{itemize}
+	\item \textbf{Repository}: Organiza o acesso e armazenamento dos dados.
+	\item \textbf{Strategy}: Permite separar as regras de validação da alocação dos animais entre capacidade de compatibilidade
+	\item \textbf{Observer}: Permite registrar automaticamente as alterações realizadas no sistema.
+
+
 \end{document}

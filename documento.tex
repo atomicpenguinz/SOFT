@@ -14,6 +14,14 @@
     bottom=2cm
 }
 
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
 \begin{document}
 \begin{titlepage}
     \begin{center}
@@ -28,7 +36,7 @@
 
         \vspace{4cm}
 
-        \textbf{\Large SISTEMA DE GERENCIAMENTO DE ZOOLÓGICO}
+        \textbf{\Large SISTEMA INTERNO DE ZOOLÓGICO}
 
         \vfill
 
@@ -42,33 +50,45 @@
 \subsection{Objetivo}
 Este trabalho é referente ao desenvolvimento de um sistema de gerenciamento
 interno para zoológicos, com o objetivo de organizar as informações
-relacionadas aos animais, espécies e recintos sob controle da instituição, além da integração de informações entre eles.
+relacionadas aos animais, espécies e recintos sob controle da instituição,
+além da integração de informações entre eles.
+O sistema permitirá o cadastro, a atualização e a consulta desses dados.
 
-O software será destinado aos funcionários e administradores do zoológico, além de pesquisadores que visam consultar informações sobre determinada espécie.
+O software será destinado aos funcionários e administradores do zoológico,
+além de pesquisadores que visam consultar informações sobre determinada espécie.
 
-\subsection{Problema}
-Em zoológicos de pequeno a médio porte, os registros de animais e recintos geralmente são feitos em papeis e planinhas, demandando que os dados sejam guardados devidamente para que não haja erros em futuras atualizações ou consultas. Além disso, diferentes seções do zoológico fazem diferentes registros, o que consequentemente pode levar a confusão entre as informações registradas entre dois departamentos.
+% \subsection{Problema}
+% Em zoológicos de pequeno a médio porte, os registros de animais e recintos geralmente
+% são feitos em papeis e planinhas, demandando que os dados sejam guardados devidamente
+% para que não haja erros em futuras atualizações ou consultas.
+% Além disso,
+% diferentes seções do zoológico fazem diferentes registros,
+% o que consequentemente pode levar a confusão entre
+% as informações registradas entre dois departamentos.
 
-\subsection{Objetivo do Software}
-Tendo em vista os problemas analisados, esse software busca centralizar as informações em um só local visando facilitar a consulta de diferentes pessoas e evitando diferença de informações. Além disso, torna mais prático a consulta, inserção e remoção desses dados nos registros de animais, espécies e recintos.
+% \subsection{Objetivo do Software}
+% Tendo em vista os problemas analisados,
+% esse software busca centralizar as informações em um só local visando facilitar
+% a consulta de diferentes pessoas e evitando diferença de informações.
+% Além disso, torna mais prático a consulta,
+% inserção e remoção desses dados nos registros de animais, espécies e recintos.
 
  \subsection{Escopo do Software}
  \textbf{Dentro do escopo:}
  \begin{itemize}
      \item Administração de dados de animais, espécies e recintos;
-     \item Controle populacional em recintos;
-     \item Histórico de alterações;
-     \item Sincronicidade dos dados.
+     \item Controle da ocupação dos recintos;
+     \item Registro do histórico de alterações dos dados;
+     % \item Sincronicidade dos dados.
  \end{itemize}
  \textbf{Fora do escopo:}
  \begin{itemize}
      \item Controle financeiro;
      \item Venda de ingressos;
-     \item Prontuário veterinário detalhado (consultas, vacina e tratamentos);
+     \item Prontuários veterinários detalhados (consultas, vacina e tratamentos);
      \item Escala de funcionários e folha de pagamento;
      \item Integração com sistemas externos.
  \end{itemize}
- O software é destinado ao uso interno por funcionários e administradores do zoológico.
 
 \subsection{Stakeholders}
 \begin{itemize}
